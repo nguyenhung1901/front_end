@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, Outlet } from "react-
 import Navbar from "./component/Navbar";
 import Home from "./component/Home";
 import About from "./component/About";
-import {Posts, Post, PostLists} from "./component/Posts";
+import {Posts, Post, PostLists, CreatePost} from "./component/Posts";
 import Login from "./component/Login";
 import "./App.css"
 
@@ -29,6 +29,7 @@ function App() {
               <Route index element={<PostLists />} />
               <Route path=":slug" element={<Post />} />
             </Route>
+            <Route path="/create-post" element={<CreatePost />} />
             <Route path="/about" element={<About />} />
           </Route>
         </Routes>
@@ -39,4 +40,3 @@ function App() {
 }
 
 export default App;
-
