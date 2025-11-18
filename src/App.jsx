@@ -5,6 +5,7 @@ import Home from "./component/Home";
 import About from "./component/About";
 import {Posts, Post, PostLists, CreatePost} from "./component/Posts";
 import Login from "./component/Login";
+import Register from "./component/Register"
 import "./App.css"
 
 function ProtectedRoute({ user }) {
@@ -23,6 +24,7 @@ function App() {
       <div style={{ marginTop: "50px" }}>
         <Routes>
           <Route path="/login" element={<Login onLogin={setUser} />} />
+          <Route path="/register" element={<Register />} />
           <Route element={<ProtectedRoute user={user} />}>
             <Route path="/" element={<Home />} />
             <Route path="/posts" element={<Posts />}>

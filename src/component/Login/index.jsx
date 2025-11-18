@@ -5,12 +5,27 @@ function Login({ onLogin }) {
   const [creds, setCreds] = useState({ username: "", password: "" });
   const navigate = useNavigate();
 
-  const handleLogin = () => {
-    if (creds.username === "admin" && creds.password === "123") {
-      onLogin({ username: creds.username });
-      navigate("/"); 
-    } else {
-      alert("Username or password invalid!");
+  const handleLogin = async () => {
+    try {
+      const res = await fetch("http://localhost:3000/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(creds)
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert(data.msg);
+        return;
+      }
+
+      onLogin({ username: data.username, role: data.role });
+      navigate("/");
+
+    } catch (err) {
+      alert("Login error");
+      console.error(err);
     }
   };
 
@@ -39,9 +54,14 @@ function Login({ onLogin }) {
           }
         />
       </div>
-      <button onClick={handleLogin}>Login:</button>
+      <button onClick={handleLogin}>Login</button>
+      <div style={{ marginTop: 10 }}>
+        <span>Don't have an account? </span>
+        <button onClick={() => navigate("/register")}>Register</button>
+      </div>
     </div>
   );
 }
 
 export default Login;
+

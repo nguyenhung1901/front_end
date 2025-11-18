@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LOGIN DEMO (HTTPS)</title>
+    <style>
+        body { font-family: sans-serif; display: grid; place-items: center; min-height: 90vh; background-color: #f4f4f4; }
+        form { background: #fff; border: 1px solid #ccc; padding: 25px; border-radius: 8px; }
+        div { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="password"] { width: 300px; padding: 8px; border-radius: 4px; border: 1px solid #ddd; }
+        button { width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <form action="handle_login.php" method="POST">
+        <h2 style="text-align: center; color: red;">HTTPS PROTOCOL</h2>
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="user">
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="pass">
+        </div>
+        <button type="submit">LOGIN</button>
+    </form>
+</body>
+</html>

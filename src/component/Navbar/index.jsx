@@ -4,8 +4,11 @@ import "./styles.css";
 function Navbar({ user, onLogout }) {
   const navigate = useNavigate();
   const handleLogout = () => {
-    onLogout();
-    navigate('/login');
+    const isConfirmed = window.confirm("Are you sure you want to log out?")
+    if(isConfirmed){
+      onLogout();
+      navigate('/login');
+    }
   };
   return (
     <nav className="navbar">
